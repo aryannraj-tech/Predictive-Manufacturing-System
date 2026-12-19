@@ -2,6 +2,10 @@
 
 An academic frontend prototype exploring how manufacturing operations can be organized in a single interface.
 
+## Live Demo
+
+[Launch Manufacturing Management System](https://aryannraj-tech.github.io/Predictive-Manufacturing-System/index.html)
+
 ## Features
 
 - Dashboard with illustrative operational indicators
