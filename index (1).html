@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Manufacturing Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Manufacturing</h2>
+    <p class="subtitle">Production Management</p>
+
+    <a href="#" class="active" data-page="dashboard">Dashboard</a>
+    <a href="#" data-page="products">Products</a>
+    <a href="#" data-page="inventory">Inventory</a>
+    <a href="#" data-page="orders">Orders</a>
+    <a href="#" data-page="suppliers">Suppliers</a>
+    <a href="#" data-page="production">Production</a>
+    <a href="#" data-page="maintenance">Machine Maintenance</a>
+    <a href="#" data-page="reports">Reports</a>
+</div>
+
+<div class="main">
+    <header>
+        <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-description">
+                Welcome to the Manufacturing Management System
+            </p>
+        </div>
+        <span class="user">Admin</span>
+    </header>
+
+    <div id="page-content"></div>
+
+    <footer>
+        Predictive Manufacturing &amp; Production Management System
+        <br>
+        <small>Academic prototype | All displayed records are illustrative demo data.</small>
+    </footer>
+</div>
+
+<script>
+const demo = {
+    products: [
+        ["P001", "Steel Gear", "Mechanical", "50"],
+        ["P002", "Drive Shaft", "Components", "30"],
+        ["P003", "Bearing Unit", "Components", "12"],
+        ["P004", "Motor Assembly", "Electrical", "8"]
+    ],
+    inventory: [
+        ["Steel Gear", "50", "20", "In Stock"],
+        ["Drive Shaft", "30", "15", "In Stock"],
+        ["Bearing Unit", "12", "15", "Low Stock"],
+        ["Motor Assembly", "8", "10", "Low Stock"]
+    ],
+    orders: [
+        ["ORD101", "Steel Gear", "100", "Pending"],
+        ["ORD102", "Drive Shaft", "50", "In Production"],
+        ["ORD103", "Bearing Unit", "25", "Completed"],
+        ["ORD104", "Motor Assembly", "20", "Pending"]
+    ],
+    suppliers: [
+        ["SUP01", "ABC Metals", "Steel components"],
+        ["SUP02", "Prime Parts", "Mechanical parts"],
+        ["SUP03", "ElectroWorks", "Electrical components"]
+    ],
+    production: [
+        ["JOB201", "Steel Gear", "100", "In Progress"],
+        ["JOB202", "Drive Shaft", "50", "Scheduled"],
+        ["JOB203", "Bearing Unit", "25", "Completed"]
+    ],
+    maintenance: [
+        ["MCH01", "Cutting Machine", "12,400", "Inspection Due"],
+        ["MCH02", "Assembly Unit", "8,200", "Normal"],
+        ["MCH03", "Press Machine", "14,100", "Check Required"]
+    ]
+};
+
+function makeTable(headers, rows) {
+    return `
+        <div class="section">
+            <h2>Records</h2>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead>
+                        <tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map(row => `
+                            <tr>${row.map(value => `<td>${value}</td>`).join("")}</tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Illustrative demo data only — not connected to a database.</p>
+        </div>`;
+}
+
+function dashboard() {
+    return `
+        <h2>Overview</h2>
+        <div class="cards">
+            <div class="card">
+                <p>Total Products</p><h2>125</h2><small>Demo data</small>
+            </div>
+            <div class="card">
+                <p>Pending Orders</p><h2>18</h2><small>Demo data</small>
+            </div>
+            <div class="card">
+                <p>Low Stock Items</p><h2>7</h2><small>Demo data</small>
+            </div>
+            <div class="card">
+                <p>Machines to Check</p><h2>3</h2><small>Demo data</small>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Production Overview</h2>
+            <p>Monitor production progress and scheduled jobs.</p>
+            <div class="placeholder">Production chart area — planned feature</div>
+        </div>
+
+        ${makeTable(
+            ["Order ID", "Product", "Quantity", "Status"],
+            demo.orders.slice(0, 3)
+        )}`;
+}
+
+const pages = {
+    dashboard: {
+        title: "Dashboard",
+        description: "Welcome to the Manufacturing Management System",
+        content: dashboard
+    },
+    products: {
+        title: "Products",
+        description: "View sample products managed by the system",
+        content: () => makeTable(
+            ["Product ID", "Product Name", "Category", "Stock"],
+            demo.products
+        )
+    },
+    inventory: {
+        title: "Inventory",
+        description: "Monitor stock levels and identify low-stock items",
+        content: () => makeTable(
+            ["Product", "Available Stock", "Minimum Stock", "Status"],
+            demo.inventory
+        )
+    },
+    orders: {
+        title: "Orders",
+        description: "Track customer orders and their status",
+        content: () => makeTable(
+            ["Order ID", "Product", "Quantity", "Status"],
+            demo.orders
+        )
+    },
+    suppliers: {
+        title: "Suppliers",
+        description: "View sample supplier records",
+        content: () => makeTable(
+            ["Supplier ID", "Supplier Name", "Supplied Items"],
+            demo.suppliers
+        )
+    },
+    production: {
+        title: "Production",
+        description: "View scheduled and ongoing production jobs",
+        content: () => makeTable(
+            ["Job ID", "Product", "Target Quantity", "Status"],
+            demo.production
+        )
+    },
+    maintenance: {
+        title: "Machine Maintenance",
+        description: "View machine usage and illustrative maintenance alerts",
+        content: () => makeTable(
+            ["Machine ID", "Machine Name", "Operating Hours", "Status"],
+            demo.maintenance
+        )
+    },
+    reports: {
+        title: "Reports",
+        description: "Summary of illustrative manufacturing data",
+        content: () => `
+            <div class="cards">
+                <div class="card"><p>Product Records</p><h2>4</h2><small>Demo sample</small></div>
+                <div class="card"><p>Order Records</p><h2>4</h2><small>Demo sample</small></div>
+                <div class="card"><p>Supplier Records</p><h2>3</h2><small>Demo sample</small></div>
+                <div class="card"><p>Machine Records</p><h2>3</h2><small>Demo sample</small></div>
+            </div>
+            <div class="section">
+                <h2>Report Notes</h2>
+                <p>These figures demonstrate the proposed reporting layout.</p>
+                <p class="note">Live analytics and machine-learning predictions have not been connected.</p>
+            </div>`
+    }
+};
+
+const links = document.querySelectorAll(".sidebar a");
+const title = document.querySelector("#page-title");
+const description = document.querySelector("#page-description");
+const content = document.querySelector("#page-content");
+
+function showPage(pageName) {
+    const page = pages[pageName] || pages.dashboard;
+
+    title.textContent = page.title;
+    description.textContent = page.description;
+    content.innerHTML = page.content();
+
+    links.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === pageName
+        );
+    });
+}
+
+links.forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        showPage(link.dataset.page);
+    });
+});
+
+showPage("dashboard");
+</script>
+
+</body>
+</html>
